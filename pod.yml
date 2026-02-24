@@ -1,0 +1,61 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: multicon-container
+  labels:
+    env: dev
+spec:
+  containers:
+    - image: devopsinsiders/netflix-clone
+      name: netflix 
+      ports:
+        - containerPort: 80
+          name: http-port
+    - image: linuxserver/firefox
+      name: linux
+      ports:
+        - containerPort: 3000
+          name: linux-http-port
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: new-node1
+  labels:
+    env: dev
+spec:
+  containers:
+    - image: sonambewafaa/fbclone:v2
+      name: node1
+      ports:
+        - containerPort: 80
+          name: sona-port
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: new-node2
+  labels:
+    env: dev
+spec:
+  containers:
+    - image: sonambewafaa/hellodhondhu
+      name: node2
+      ports:
+        - containerPort: 80
+          name: tona-port
+
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: new-node3
+  labels:
+    env: dev
+spec:
+  containers:
+    - image: sonambewafaa/hellorondu
+      name: node3
+      ports:
+        - containerPort: 80
+          name: kona-port
